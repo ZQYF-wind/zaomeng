@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>造梦无双控制面板</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2b2b2b;
+            color: #eee;
+            margin: 0;
+            padding: 20px;
+            user-select: none;
+        }
+
+        h2 {
+            text-align: center;
+            color: #00d2ff;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            background: #3a3a3a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .label-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: #00d2ff;
+        }
+
+        input[type=number] {
+            width: 60px;
+            background: #222;
+            border: 1px solid #555;
+            color: white;
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        /* Log Area */
+        #log-container {
+            background: #111;
+            border: 1px solid #444;
+            height: 200px;
+            overflow-y: scroll;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #0f0;
+            border-radius: 4px;
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+        }
+
+        button {
+            width: 100%;
+            background: #0078d7;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 5px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #0063b1;
+        }
+
+        .status-badge {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .status-ok {
+            background: #0f0;
+        }
+
+        .status-warn {
+            background: #fa0;
+        }
+
+        /* Inventory Grid */
+        #inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 8px;
+            max-height: 250px;
+            overflow-y: auto;
+            background: #222;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .item-card {
+            background: #444;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 5px;
+            font-size: 11px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .item-card:hover {
+            background: #555;
+            border-color: #00d2ff;
+        }
+
+        .item-card.selected {
+            background: #004d6e;
+            border-color: #00d2ff;
+            box-shadow: 0 0 5px #00d2ff;
+        }
+
+        .item-id {
+            color: #aaa;
+            margin-bottom: 2px;
+        }
+
+        .item-name {
+            color: #fff;
+            font-weight: bold;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .item-count {
+            color: #0f0;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>造梦无双辅助 低调点</h2>
+
+    <div class="control-group">
+        <div class="label-row">
+            <span>伤害倍率</span>
+            <input type="number" id="val-dmg" value="100">
+        </div>
+        <input type="range" id="rng-dmg" min="1" max="1000" value="100">
+    </div>
+
+    <div class="control-group">
+        <div class="label-row">
+            <span>材料数量修改 (全局/指定ID)</span>
+            <input type="number" id="val-mat" value="999">
+        </div>
+        <input type="range" id="rng-mat" min="1" max="9999" value="999">
+    </div>
+
+    <div class="control-group">
+        <h3>🎒 背包/装备 高级修改</h3>
+
+        <button id="btn-scan" style="background:#555; margin-bottom:10px;">🔍 扫描背包 (输出ID到日志)</button>
+
+        <div style="border-top:1px solid #555; margin:10px 0; padding-top:10px;">
+            <h4>🔁替换 (Replace)</h4>
+            <div class="label-row">
+                <span>原物品ID</span>
+                <input type="number" id="inp-target-id" placeholder="1001">
+            </div>
+            <div class="label-row">
+                <span>替换为ID (New ID)</span>
+                <input type="number" id="inp-new-id" placeholder="例如: 2005">
+            </div>
+
+            <div class="label-row" style="margin-top:5px;">
+                <span>📚 常用预设 (Presets)</span>
+                <select id="sel-presets"
+                    style="width:100%; padding:5px; background:#222; color:#fff; border:1px solid #555;">
+                    <option value="">-- 选择预设 / Select Preset --</option>
+                </select>
+            </div>
+
+            <div class="toggle-row" style="margin-top:10px;">
+                <span>🔥 强制满级/满品质 (Max Stats)</span>
+                <input type="checkbox" id="chk-max-stats" checked>
+            </div>
+
+            <button id="btn-replace" style="background:#d70000; margin-top:5px;">⚠️ 执行替换 (慎用)</button>
+        </div>
+
+        <div style="border-top:1px solid #555; margin:10px 0; padding-top:10px;">
+            <h4>📦 可视化背包 (点击选择原物品)</h4>
+            <div id="inventory-grid">
+                <div style="color:#888; text-align:center; padding:20px;">
+                    点击上方 "🔍 扫描背包" 获取数据
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="control-group">
+        <div class="toggle-row">
+            <span>⚔️ 启用无双/无限蓝</span>
+            <input type="checkbox" id="chk-wushuang">
+        </div>
+        <div class="toggle-row">
+            <span>🤖 启用自动挂机 (连招)</span>
+            <input type="checkbox" id="chk-autobot">
+        </div>
+
+        <button id="btn-apply">立即应用配置</button>
+    </div>
+
+    <div class="control-group">
+        <div class="label-row">
+            <span>运行日志</span>
+            <span style="font-size:12px; transform:translateY(3px);">
+                <span class="status-badge status-ok"></span>运行中
+            </span>
+        </div>
+        <div id="log-container">
+            <div class="log-entry">> 系统就绪...</div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>

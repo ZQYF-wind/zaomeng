@@ -1,0 +1,26 @@
+{
+  "damageMultiplier": 100,
+  "materialMultiplier": 1,
+  "enableWuShuang": false,
+  "enableAutoBot": false,
+  "autoBotInterval": 500,
+  "replaceMode": false,
+  "targetItemId": 0,
+  "replaceWithId": 0,
+  "enableMaxStats": true,
+  "presets": [
+    {
+      "label": "Example: God Sword",
+      "id": 1001
+    },
+    {
+      "label": "Example: Magic Robe",
+      "id": 2002
+    },
+    {
+      "label": "Material: Soul Stone",
+      "id": 4004
+    }
+  ],
+  "action": "scan-bag"
+}

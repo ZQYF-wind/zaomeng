@@ -1,0 +1,36 @@
+{
+    "name": "zmwushuang-helper",
+    "version": "1.0.0",
+    "description": "Zao Meng Wu Shuang Stable Modifier V1.0",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "pack": "electron-builder --dir",
+        "dist": "electron-builder"
+    },
+    "keywords": [
+        "electron",
+        "game",
+        "helper"
+    ],
+    "author": "Antigravity",
+    "license": "ISC",
+    "devDependencies": {
+        "electron": "^28.0.0",
+        "electron-builder": "^24.9.1"
+    },
+    "dependencies": {
+        "robotjs": "^0.6.0",
+        "mitm": "^1.7.0"
+    },
+    "build": {
+        "appId": "com.antigravity.zmwushuang",
+        "win": {
+            "target": "nsis",
+            "icon": "icon.ico"
+        },
+        "directories": {
+            "output": "dist"
+        }
+    }
+}
